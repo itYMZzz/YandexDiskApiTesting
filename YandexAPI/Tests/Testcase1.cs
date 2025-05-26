@@ -1,6 +1,7 @@
-using Framework.Models;
 using Framework.PageObjects;
 using Framework.PageObjects.Forms;
+using Framework.Utils;
+using Tests.Bases;
 
 namespace Tests
 {
@@ -12,16 +13,12 @@ namespace Tests
             var diskWelcomePageObject = new DiskWelcomePageObject();
             var authForm = new AuthForm();
 
-            var userCredentials = new UserCredentials();
-            userCredentials.Login = Environment.GetEnvironmentVariable("YANDEX_LOGIN");
-            Console.WriteLine($"Переменная среды - {userCredentials.Login}");
-            userCredentials.Password = Environment.GetEnvironmentVariable("YANDEX_PASSWORD");
-
-            Assert.That(diskWelcomePageObject.State.IsDisplayed, "Yandex Disk Welcome page isn`t displayed");
+            Assert.That(diskWelcomePageObject.State.IsDisplayed, "Yandex disk welcome page isn`t displayed");
 
             diskWelcomePageObject.ClickOnLoginButton();
 
-            authForm.FillField(userCredentials.Login);
+            authForm.CompleteAuth(TestDataReader.LoadTestData().UserCredentials.Login,
+                TestDataReader.LoadTestData().UserCredentials.Password);
 
 
         }

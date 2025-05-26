@@ -8,24 +8,33 @@ namespace Framework.PageObjects.Forms
     {
         private readonly ILabel InputLoginField = ElementFactory.GetLabel(
             By.XPath("//*[@id = 'passp-field-login']"),
-            "Input Login Field");
-
-        private readonly IButton LoginButton = ElementFactory.GetButton(
+            "Input login field");
+        private readonly ILabel InputPasswordField = ElementFactory.GetLabel(
+            By.XPath("//*[@id = 'passp-field-passwd']"),
+                "Input password field");
+        
+        private readonly IButton SignInButton = ElementFactory.GetButton(
             By.XPath("//*[@id = 'passp:sign-in']"),
-            "Login Button");
+            "Login button");
         public AuthForm() : base(
             By.XPath("//*[contains(@class , 'passp-auth-content')]"),
-            "Yandex Auth Form")
+            "Yandex auth form")
         {
         }
 
-        public void FillField(string cred)
+        public void CompleteAuth(string? username, string? password)
         {
-            InputLoginField.SendKeys(cred);
+            FillLoginField(username);
+            ClickSignInButton();
             
-            ClickLoginButton();
+            FillPasswordField(password);
+            ClickSignInButton();
         }
-       
-        public void ClickLoginButton() => LoginButton.Click();
+
+        public void FillLoginField(string? userCredentials) => InputLoginField.SendKeys(userCredentials);
+      
+        public void FillPasswordField(string? userCredentials) => InputPasswordField.SendKeys(userCredentials);
+        
+        public void ClickSignInButton() => SignInButton.Click();
     }
 }
