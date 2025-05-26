@@ -12,13 +12,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="Resources\settings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+	
+	<Target Name="CreateTempFolder" AfterTargets="Debug">
+		<MakeDir Directories="$(OutputPath)\temp" />
+	</Target>
 
 </Project>

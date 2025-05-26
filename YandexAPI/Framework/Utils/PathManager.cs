@@ -2,7 +2,7 @@
 {
     public class PathManager
     {
-        public static string GetFullPath(string fileName, string[] folders = null)
+        public static string GetFullPath(string? fileName = null, string[]? folders = null)
         {
             var fullPath = Directory.GetCurrentDirectory();
 
@@ -14,8 +14,11 @@
                 }
             }
 
-            fullPath = Path.Combine(fullPath, fileName);
-
+            if (fileName != null)
+            {
+                fullPath = Path.Combine(fullPath, fileName);
+            }
+            
             return fullPath;
         }
     }
