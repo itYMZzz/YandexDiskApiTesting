@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Aquality.Selenium.Browsers;
+using Aquality.Selenium.Core.Configurations;
 
 namespace Framework.Browser
 {
-    internal class SettingsManager
+    public static class SettingsManager
     {
+        private static ISettingsFile Settings => AqualityServices.Get<ISettingsFile>();
+
+        public static string BaseUrl => Settings.GetValue<string>("homePageUrl");
+
+        public static Dictionary<string, int> Timeouts => Settings.GetValue<Dictionary<string, int>>("timeouts");
+
+        public static int TimeoutScript = Timeouts["timeoutScript"];
+
+        public static string BrowserName => Settings.GetValue<string>("browserName");
     }
 }
