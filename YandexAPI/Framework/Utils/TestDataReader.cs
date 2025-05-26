@@ -40,7 +40,7 @@ namespace Framework.Utils
                     }
                     if (string.IsNullOrEmpty(CurrentTestData.UserCredentials.Password))
                     {
-                        CurrentTestData.UserCredentials.Login = Environment.GetEnvironmentVariable(UserPasswordVariable);
+                        CurrentTestData.UserCredentials.Password = Environment.GetEnvironmentVariable(UserPasswordVariable);
                     }
                 }
 

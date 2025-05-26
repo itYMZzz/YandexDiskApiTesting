@@ -11,14 +11,17 @@ namespace Tests
         public void YandexAPITests()
         {
             var diskWelcomePageObject = new DiskWelcomePageObject();
-            var authForm = new AuthForm();
+            var diskFolderPageObject = new DiskFolderPageObject();
 
+            var authForm = new AuthForm();
+            //WaitForDisplayed vs IsDisplayed??? Choose ur fighter=)
             Assert.That(diskWelcomePageObject.State.IsDisplayed, "Yandex disk welcome page isn`t displayed");
 
             diskWelcomePageObject.ClickOnLoginButton();
 
-            authForm.CompleteAuth(TestDataReader.LoadTestData().UserCredentials.Login,
+            authForm.CompleteAuthByUsername(TestDataReader.LoadTestData().UserCredentials.Login,
                 TestDataReader.LoadTestData().UserCredentials.Password);
+            Assert.That(diskFolderPageObject.State.WaitForDisplayed(), "Yandex disk folder isn`t displayed");
 
 
         }

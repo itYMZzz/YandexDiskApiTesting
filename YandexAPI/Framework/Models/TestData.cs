@@ -2,6 +2,6 @@
 {
     public class TestData
     {
-        public UserCredentials UserCredentials { get; set; }
+        public UserCredentials? UserCredentials { get; set; }
     }
 }

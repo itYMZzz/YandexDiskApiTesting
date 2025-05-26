@@ -1,5 +1,7 @@
-"UserCredentials":
 {
-	"Login": "gay",
-	"Password": "gay"
+	"UserCredentials":
+	{
+		"Login": "",
+		"Password": ""
+	}
 }
