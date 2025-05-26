@@ -1,6 +1,6 @@
 ﻿using Framework.Browser;
 
-namespace Tests
+namespace Tests.Bases
 {
     public class BaseTest
     {

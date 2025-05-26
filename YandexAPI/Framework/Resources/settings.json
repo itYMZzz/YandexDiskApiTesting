@@ -27,7 +27,7 @@
       },
       "excludedArguments": [ "enable-automation" ],
       "startArguments": ["--incognito", "--start-maximized"],
-      "pageLoadStrategy": "Eager"
+      "pageLoadStrategy": "Normal"
     },
     "firefox": {
       "isGeckoServiceHostDefaultEnabled": false,
