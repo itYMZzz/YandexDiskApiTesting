@@ -1,4 +1,5 @@
 {
+  "apiClient": "https://cloud-api.yandex.net/v1/disk/",
   "homePageUrl": "https://disk.yandex.ru/",
   "browserName": "chrome",
   "isRemote": false,
