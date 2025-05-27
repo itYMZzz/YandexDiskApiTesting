@@ -8,11 +8,6 @@ namespace Tests.Bases
         public void Setup()
         {
             BrowserHandler.GoToUrl(SettingsManager.BaseUrl);
-
-            if (SettingsManager.BrowserName.Equals("firefox"))
-            {
-                BrowserHandler.SetWindowMaximize();
-            }
         }
 
         [TearDown]

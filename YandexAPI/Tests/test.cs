@@ -1,3 +1,4 @@
+using Framework.APIs.YandexApi;
 using Framework.PageObjects;
 using Framework.PageObjects.Forms;
 using Framework.Utils;
@@ -10,12 +11,15 @@ namespace Tests
         [Test]
         public void test()
         {
-            string fileName = RandomTextGenerator.RandomString();
+            string fileName = "text";
+                //RandomTextGenerator.RandomString();
             string randomText = RandomTextGenerator.RandomString();
 
             FileManager.ClearDirectory();
-            FileManager.CreateNewFile(fileName);
-            FileManager.WriteInFile(randomText, fileName);
+            FileManager.WriteInFile(fileName);
+            //var file = FileManager.WriteInFile(fileName, randomText);
+            
+            var uploadResponse = YandexApiExec.UploadFile(fileName+".txt", "C:\\Users\\korne\\Documents\\GitHub\\YandexAPI\\YandexAPI\\Tests\\bin\\Debug\\net8.0\\Resources\\temp\\", "disk:/Resources/");
 
         }
     }

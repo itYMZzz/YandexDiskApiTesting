@@ -1,7 +1,8 @@
 {
 	"UserCredentials":
 	{
+		"PersonalToken": "",
 		"Login": "",
-		"Password": ""
+		"Password": ""		
 	}
 }

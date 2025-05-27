@@ -1,4 +1,5 @@
 ﻿using Aquality.Selenium.Browsers;
+using Framework.Constants;
 
 namespace Framework.Utils
 {
@@ -7,42 +8,42 @@ namespace Framework.Utils
         private static readonly string[] TempFilesDirectory = { "Resources", "temp" };
         public static void CreateNewFile(
             string fileName = "fileName",
-            string fileExtension = ".txt", 
-            string[] fileDirectory = null)
+            string fileExtension = FilesExtensions.TextfileExtension, 
+            string[]? fileDirectory = null)
         {
             fileName += fileExtension.Trim();
 
-            if(fileDirectory == null)
-            {
-                fileDirectory = TempFilesDirectory;
-            }
-            
+            fileDirectory = fileDirectory ?? TempFilesDirectory;
+
             var finalPath = PathManager.GetFullPath(fileName, fileDirectory);
 
-            AqualityServices.Logger.Info($"Создаем новый файл {finalPath}");
+            
             File.Create(finalPath).Close();
         }
 
-        public static void WriteInFile(
-            string text, 
+        public static string WriteInFile(
             string fileName,
-            string fileExtension = ".txt",
-            string[] fileDirectory = null)
+            string? text = null,
+            string fileExtension = FilesExtensions.TextfileExtension,
+            string[]? fileDirectory = null)
         {
             fileName += fileExtension;
 
-            if (fileDirectory == null)
-            {
-                fileDirectory = TempFilesDirectory;
-            }
+            fileDirectory = fileDirectory ?? TempFilesDirectory;
 
             var finalPath = PathManager.GetFullPath(fileName, fileDirectory);
-
-            AqualityServices.Logger.Info($"Записываем текст {text} в файл {finalPath}");
+    
+            AqualityServices.Logger.Info($"Создаем новый файл {finalPath}");
             var streamWriter = new StreamWriter(finalPath);
-            streamWriter.Write(text);
+            
+            if (text != null)
+            {
+                AqualityServices.Logger.Info($"Записываем текст {text} в файл {finalPath}");
+                streamWriter.Write(text);
+            }
             
             streamWriter.Close();
+            return finalPath;
         }
 
         public static void ClearDirectory(string[] fileDirectory = null)

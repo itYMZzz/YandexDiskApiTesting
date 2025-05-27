@@ -10,6 +10,7 @@ namespace Framework.Utils
         private const string TestDataFile = "TestData.json";
         private const string UserNameVariable = "YANDEX_LOGIN";
         private const string UserPasswordVariable = "YANDEX_PASSWORD";
+        private const string UserPersonalTokenVariable = "YANDEX_PRESONAL_TOKEN";
 
         private static string TestDataPath = PathManager.GetFullPath(TestDataFile, [DataFolder]);
 
@@ -27,13 +28,14 @@ namespace Framework.Utils
 
                 if (CurrentTestData == null)
                 {
-                    JsonSerializerOptions options = new JsonSerializerOptions
+                    var options = new JsonSerializerOptions
                     {
                         PropertyNameCaseInsensitive = true
                     };
 
-                    string jsonContent = File.ReadAllText(TestDataPath);
+                    var jsonContent = File.ReadAllText(TestDataPath);
                     CurrentTestData = JsonSerializer.Deserialize<TestData>(jsonContent, options);
+
                     if(string.IsNullOrEmpty(CurrentTestData.UserCredentials.Login))
                     {
                         CurrentTestData.UserCredentials.Login = Environment.GetEnvironmentVariable(UserNameVariable);
@@ -42,6 +44,10 @@ namespace Framework.Utils
                     {
                         CurrentTestData.UserCredentials.Password = Environment.GetEnvironmentVariable(UserPasswordVariable);
                     }
+                    if (string.IsNullOrEmpty(CurrentTestData.UserCredentials.PersonalToken))
+                    {
+                        CurrentTestData.UserCredentials.PersonalToken = Environment.GetEnvironmentVariable(UserPersonalTokenVariable);
+                    }
                 }
 
                 return CurrentTestData;
@@ -49,7 +55,7 @@ namespace Framework.Utils
             catch (Exception ex)
             {
                 AqualityServices.Logger.Error($"Error : {ex.Message}");
-                return null;
+                throw new Exception($"Error : {ex.Message}");
             }
         }
     }

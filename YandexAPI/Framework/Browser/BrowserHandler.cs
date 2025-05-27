@@ -8,6 +8,11 @@ namespace Framework.Browser
         public static void GoToUrl(string url)
         {
             AqualityServices.Browser.GoTo(url);
+
+            if (SettingsManager.BrowserName.Equals("firefox"))
+            {
+                SetWindowMaximize();
+            }
         }
 
         public static void Quit()
