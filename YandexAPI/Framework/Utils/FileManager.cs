@@ -6,7 +6,7 @@ namespace Framework.Utils
 {
     public static class FileManager
     {
-        private static readonly string[] TempFilesDirectory = { "Resources", "temp" };
+        public static readonly string[] TempFilesDirectory = { "Resources", "temp" };
         //public static void CreateNewFile(
         //    string fileName = "fileName",
         //    string fileExtension = FilesExtensions.TextfileExtension, 
@@ -22,13 +22,11 @@ namespace Framework.Utils
         //    File.Create(finalPath).Close();
         //}
 
-        public static string WriteInFile(
+        public static void WriteInFile(
             string fileName,
             string? text = null,
-            string fileExtension = FilesExtensions.TextfileExtension,
             string[]? fileDirectory = null)
         {
-            fileName += fileExtension;
 
             fileDirectory = fileDirectory ?? TempFilesDirectory;
 
@@ -44,7 +42,6 @@ namespace Framework.Utils
             }
             
             streamWriter.Close();
-            return finalPath;
         }
 
         public static void ClearDirectory(string[]? fileDirectory = null)

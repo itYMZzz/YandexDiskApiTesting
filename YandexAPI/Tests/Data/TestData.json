@@ -3,6 +3,8 @@
 	{
 		"PersonalToken": "",
 		"Login": "",
-		"Password": ""		
-	}
+		"Password": ""
+	},
+
+	"TestFileName": "file"
 }
