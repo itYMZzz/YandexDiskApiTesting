@@ -32,7 +32,7 @@ namespace Tests
             var filePath = PathManager.GetFullPath(fileName, FileManager.TempFilesDirectory);
             var randomText = RandomTextGenerator.RandomString();
 
-            FileManager.ClearDirectory();
+            //FileManager.ClearDirectory();
             FileManager.WriteInFile(fileName, randomText);
 
             var uploadResponse = YandexApiExec.UploadFile(filePath, fileName);
@@ -43,7 +43,7 @@ namespace Tests
                 CustomAsserts.That(diskFolderPageObject.GetUserFileName(fileName).Contains(fileName), "Имя файла соответствует загруженному");
             });
             
-            diskFolderPageObject.OpenUserFileInNewTab(fileName);
+            diskFolderPageObject.OpenUserFile(fileName);
             
             //Убрать в таб менеджер
             AqualityServices.Browser.Tabs().SwitchToLast();
@@ -55,9 +55,18 @@ namespace Tests
             Assert.That(YandexApiExec.ChangeFileExtension(fileName, FilesExtensions.JpgImageExtension).StatusCode, Is.EqualTo(HttpStatusCode.Created), "Статус код соответствует");
             var newFileName = Path.ChangeExtension(fileName, FilesExtensions.JpgImageExtension);
             Console.WriteLine(newFileName + "Новое название файла");
-                //Path.GetFileNameWithoutExtension(fileName)+FilesExtensions.JpgImageExtension;
             
-            CustomAsserts.That(diskFolderPageObject.GetUserFileName(newFileName).Equals(newFileName), "Файл появился с измененным расширением");
+            CustomAsserts.That(diskFolderPageObject.UserFileIsExists(newFileName), "Файл появился с измененным расширением");
+
+            filePath = PathManager.GetFullPath(newFileName, FileManager.TempFilesDirectory);
+            uploadResponse = YandexApiExec.UploadFile(filePath, newFileName);
+            Assert.That(uploadResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Проверка статус кода 201");
+            
+            diskFolderPageObject.OpenUserFile(newFileName);
+            Assert.True(
+                ImageComparer.AreImagesEqual(diskFolderPageObject.GetOpenedImageScreenshot(), 
+                ImageComparer.LoadImageAsBytes(filePath)));
+            Console.WriteLine("Все гуд");
         }
     }
 }

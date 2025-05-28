@@ -42,9 +42,10 @@ namespace Framework.PageObjects.Forms
         {
             if(InputPhoneNumber.State.IsDisplayed)
             {
-                MoreOptionsButton.Click();
-                LoginByUsernameButton.State.WaitForDisplayed();
-                LoginByUsernameButton.Click();
+                throw new Exception("Can`t login through the login");
+                //MoreOptionsButton.Click();
+                //LoginByUsernameButton.State.WaitForDisplayed();
+                //LoginByUsernameButton.Click();
             }
 
             InputLoginField.State.WaitForDisplayed();

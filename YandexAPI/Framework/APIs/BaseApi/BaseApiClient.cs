@@ -50,6 +50,7 @@ namespace Framework.APIs.BaseApi
             AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint} file: {filePath}");
 
             var request = new RestRequest(endpoint, Method.Put);
+            request.AddQueryParameter("overwrite", "true");
             request.AddFile(YandexApiParams.FileTypeParam, filePath);
 
             return ExecuteRequest(request);

@@ -1,4 +1,5 @@
-﻿using Aquality.Selenium.Elements.Interfaces;
+﻿using AngleSharp.Html.Dom;
+using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
 using OpenQA.Selenium;
 
@@ -6,8 +7,13 @@ namespace Framework.PageObjects
 {
     public class DiskFolderPageObject : Form
     {
+        private readonly ILabel ImagePreview = ElementFactory.GetLabel(
+            By.XPath("//*[contains(@class, 'scalable-preview_active')]"),
+            "Opened image");
+
         private const string FileByNameXPath = "//*[@aria-label = '{0}']";
         private const string FileContent = "//*[contains(@class, 'page_text')]";
+        
         public DiskFolderPageObject() : base(
             By.XPath("//*[contains(@class, 'upload-button__attach-wrapper')]"),
             "Yandex disk main folder") { }
@@ -22,7 +28,7 @@ namespace Framework.PageObjects
             return GetUserFile(fileName).Text.Trim();
         }
 
-        public void OpenUserFileInNewTab(string? fileName)
+        public void OpenUserFile(string? fileName)
         {
             var finalXPath = string.Format(FileByNameXPath, fileName);
 
@@ -32,6 +38,11 @@ namespace Framework.PageObjects
         public string GetFileContent()
         {
             return ElementFactory.GetLabel(By.XPath(FileContent), "File content").Text.Trim();
+        }
+
+        public byte[] GetOpenedImageScreenshot()
+        {
+            return ImagePreview.GetElement().GetScreenshot().AsByteArray;
         }
 
         private ILabel GetUserFile(string? fileName)
