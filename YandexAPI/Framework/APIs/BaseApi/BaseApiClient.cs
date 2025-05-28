@@ -1,5 +1,8 @@
 ﻿using Aquality.Selenium.Browsers;
+using Framework.APIs.YandexApi;
+using Framework.Constants;
 using Framework.Interfaces;
+using OpenQA.Selenium.BiDi.Modules.Script;
 using RestSharp;
 
 namespace Framework.APIs.BaseApi
@@ -22,14 +25,22 @@ namespace Framework.APIs.BaseApi
         {
             AqualityServices.Logger.Info($"Отправка GET запроса на {endpoint}");
 
-            return ExecuteRequest(endpoint, Method.Get);
+            var request = new RestRequest(endpoint, Method.Get);
+            
+            return ExecuteRequest(request);
         }
 
-        public RestResponse Post(string endpoint, string requestBody)
+        public RestResponse Post(string endpoint, string fileName, string newExtension, string requestBody = null)
         {
             AqualityServices.Logger.Info($"Отправка POST запроса на {endpoint} requset body: {requestBody}");
 
-            return ExecuteRequest(endpoint, Method.Post, requestBody);
+            var request = new RestRequest(YandexApiParams.RenameFileParam, Method.Post);
+
+            request.AddQueryParameter(YandexApiParams.DiskFilePathParam, fileName);
+            request.AddQueryParameter(YandexApiParams.DiskNewFilePathParam, Path.ChangeExtension(fileName, FilesExtensions.JpgImageExtension));
+            request.AddQueryParameter("overwrite", "true");
+
+            return ExecuteRequest(request);
         }
 
         public RestResponse Put(string endpoint, string filePath)
@@ -38,27 +49,61 @@ namespace Framework.APIs.BaseApi
             //И допом получаем ендпоинт куда слать (ссылку получаем через гет, и путь файла на компе
             AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint} file: {filePath}");
 
-            return ExecuteRequest(endpoint, Method.Put, filePath);
+            var request = new RestRequest(endpoint, Method.Put);
+            request.AddFile(YandexApiParams.FileTypeParam, filePath);
+
+            return ExecuteRequest(request);
         }
 
-        private RestResponse ExecuteRequest(
-            string endpoint, 
-            Method method,
-            string? filePath = null,
-            string? fileTypeParam = "file",
-            string? requestBody = null)
+        private RestRequest FormRequest(
+            Method method, 
+            string resource,
+            string? requestBody = null,
+            string? filePath = null)
         {
-            var request = new RestRequest(endpoint, method);
-            
-            if (requestBody != null)
+            RestRequest? request = null;
+
+            if (method == Method.Get)
             {
-                request.AddJsonBody(requestBody);
+                request = new RestRequest(resource, method);
             }
-            if (filePath != null)
-            {  //Параметр file означает для сервера что ему прийдет файл. На многих сайтах это стандартизированный запрос на добавление!!
-               //Второй параметр - полный путь к файлу, а не просто папка где он находится, а ищется по названию первого параметра. Окак
-                request.AddFile(fileTypeParam, filePath);
+            if(method == Method.Put)
+            {
+                request = new RestRequest(resource, method);
+                request.AddFile(YandexApiParams.FileTypeParam, filePath);
             }
+            if(method == Method.Post)
+            {
+                request = new RestRequest(resource, method);
+                request.AddQueryParameter(YandexApiParams.DiskFilePathParam, filePath);
+                request.AddQueryParameter(YandexApiParams.DiskNewFilePathParam, Path.ChangeExtension(filePath, FilesExtensions.JpgImageExtension));
+                request.AddQueryParameter("overwrite", "true");
+                if (requestBody != null)
+                {
+                    request.AddJsonBody(requestBody);
+                }
+            }
+            
+            return request;
+        }
+
+        private RestResponse ExecuteRequest(RestRequest request)
+            //string endpoint, 
+            //Method method,
+            //string? filePath = null,
+            //string? fileTypeParam = "file",
+            //string? requestBody = null)
+        {   //Здесь добавляем FormRequest метод и получаем его именно через форм реквест, как и отправляем
+            //var request = new RestRequest(endpoint, method);
+            
+            //if (requestBody != null)
+            //{
+            //    request.AddJsonBody(requestBody);
+            //}
+            //if (filePath != null)
+            //{  
+            //    request.AddFile(fileTypeParam, filePath);
+            //}
 
             AqualityServices.Logger.Info($"Возвращение ответа на запрос");
 

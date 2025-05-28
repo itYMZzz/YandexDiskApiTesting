@@ -16,6 +16,13 @@
     <None Update="Resources\settings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\temp\file.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\temp\" />
   </ItemGroup>
 	
 	<Target Name="CreateTempFolder" AfterTargets="Debug">

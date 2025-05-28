@@ -1,5 +1,7 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using Framework.Constants;
+using Newtonsoft.Json.Linq;
 using RestSharp;
+using System.Resources;
 
 namespace Framework.APIs.YandexApi
 {
@@ -20,6 +22,14 @@ namespace Framework.APIs.YandexApi
             //Здесь передаем путь и ссылку.....
             var response = client.Put(uploadUrl, filePath);
            
+            return response;
+        }
+
+        public static RestResponse ChangeFileExtension(string? fileName, string newExtension, YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+            var response = client.Post("resources/", fileName, newExtension);
+
             return response;
         }
     }

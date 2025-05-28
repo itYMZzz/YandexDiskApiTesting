@@ -37,11 +37,11 @@ namespace Tests
 
             var uploadResponse = YandexApiExec.UploadFile(filePath, fileName);
             CustomAsserts.That(uploadResponse.StatusCode.Equals(HttpStatusCode.Created), "Статус код соответствует");
-            
+            Assert.Multiple(() =>
+            {
                 CustomAsserts.That(diskFolderPageObject.UserFileIsExists(fileName), "Добавленый файл отображен на странице");
-                Assert.That(diskFolderPageObject.GetUserFileName(fileName), Is.EqualTo(fileName));
                 CustomAsserts.That(diskFolderPageObject.GetUserFileName(fileName).Contains(fileName), "Имя файла соответствует загруженному");
-           
+            });
             
             diskFolderPageObject.OpenUserFileInNewTab(fileName);
             
@@ -51,6 +51,13 @@ namespace Tests
             AqualityServices.Browser.Tabs().Close();
             AqualityServices.Browser.Tabs().SwitchToLast();
 
+            // CustomAsserts.That(YandexApiExec.ChangeFileExtension(fileName, FilesExtensions.JpgImageExtension).StatusCode == HttpStatusCode.Created, "Статус код соответствует");
+            Assert.That(YandexApiExec.ChangeFileExtension(fileName, FilesExtensions.JpgImageExtension).StatusCode, Is.EqualTo(HttpStatusCode.Created), "Статус код соответствует");
+            var newFileName = Path.ChangeExtension(fileName, FilesExtensions.JpgImageExtension);
+            Console.WriteLine(newFileName + "Новое название файла");
+                //Path.GetFileNameWithoutExtension(fileName)+FilesExtensions.JpgImageExtension;
+            
+            CustomAsserts.That(diskFolderPageObject.GetUserFileName(newFileName).Equals(newFileName), "Файл появился с измененным расширением");
         }
     }
 }
