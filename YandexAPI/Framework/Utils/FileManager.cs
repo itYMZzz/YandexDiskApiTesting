@@ -1,4 +1,5 @@
-﻿using Aquality.Selenium.Browsers;
+﻿using AngleSharp.Text;
+using Aquality.Selenium.Browsers;
 using Framework.Constants;
 
 namespace Framework.Utils
@@ -6,20 +7,20 @@ namespace Framework.Utils
     public static class FileManager
     {
         private static readonly string[] TempFilesDirectory = { "Resources", "temp" };
-        public static void CreateNewFile(
-            string fileName = "fileName",
-            string fileExtension = FilesExtensions.TextfileExtension, 
-            string[]? fileDirectory = null)
-        {
-            fileName += fileExtension.Trim();
+        //public static void CreateNewFile(
+        //    string fileName = "fileName",
+        //    string fileExtension = FilesExtensions.TextfileExtension, 
+        //    string[]? fileDirectory = null)
+        //{
+        //    fileName += fileExtension.Trim();
 
-            fileDirectory = fileDirectory ?? TempFilesDirectory;
+        //    fileDirectory = fileDirectory ?? TempFilesDirectory;
 
-            var finalPath = PathManager.GetFullPath(fileName, fileDirectory);
+        //    var finalPath = PathManager.GetFullPath(fileName, fileDirectory);
 
             
-            File.Create(finalPath).Close();
-        }
+        //    File.Create(finalPath).Close();
+        //}
 
         public static string WriteInFile(
             string fileName,
@@ -46,7 +47,7 @@ namespace Framework.Utils
             return finalPath;
         }
 
-        public static void ClearDirectory(string[] fileDirectory = null)
+        public static void ClearDirectory(string[]? fileDirectory = null)
         {
             if (fileDirectory == null)
             {
@@ -59,6 +60,11 @@ namespace Framework.Utils
                 AqualityServices.Logger.Info($"Удаляем файл: {file}");
                 File.Delete(file);
             }
+        }
+
+        public static string GenerateFullFileName(string name, string fileExtension)
+        {
+            return string.Concat(name.Trim(), fileExtension.Trim());
         }
     }
 }

@@ -32,20 +32,20 @@ namespace Framework.APIs.BaseApi
             return ExecuteRequest(endpoint, Method.Post, requestBody);
         }
 
-        public RestResponse Put(string endpoint, string fileName, string filePath)
+        public RestResponse Put(string endpoint, string filePath)
         {
             //Значит здесь, мы не передаем имя файла, а указываем тип что это будеет file (в классе реализаторе яндекс апи
             //И допом получаем ендпоинт куда слать (ссылку получаем через гет, и путь файла на компе
-            AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint} file: {filePath+fileName}");
+            AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint} file: {filePath}");
 
-            return ExecuteRequest(endpoint, Method.Put, fileName, filePath);
+            return ExecuteRequest(endpoint, Method.Put, filePath);
         }
 
         private RestResponse ExecuteRequest(
             string endpoint, 
             Method method,
-            string? fileName = null,
             string? filePath = null,
+            string? fileTypeParam = "file",
             string? requestBody = null)
         {
             var request = new RestRequest(endpoint, method);
@@ -54,10 +54,10 @@ namespace Framework.APIs.BaseApi
             {
                 request.AddJsonBody(requestBody);
             }
-            if (fileName != null && filePath != null)
+            if (filePath != null)
             {  //Параметр file означает для сервера что ему прийдет файл. На многих сайтах это стандартизированный запрос на добавление!!
                //Второй параметр - полный путь к файлу, а не просто папка где он находится, а ищется по названию первого параметра. Окак
-                request.AddFile("file", filePath+fileName);
+                request.AddFile(fileTypeParam, filePath);
             }
 
             AqualityServices.Logger.Info($"Возвращение ответа на запрос");

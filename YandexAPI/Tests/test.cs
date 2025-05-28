@@ -11,15 +11,18 @@ namespace Tests
         [Test]
         public void test()
         {
-            string fileName = "text";
-                //RandomTextGenerator.RandomString();
+            //Добавить генератор имени отдельно от метода Записи. 
+            string fileName = RandomTextGenerator.RandomString();
             string randomText = RandomTextGenerator.RandomString();
 
             FileManager.ClearDirectory();
             FileManager.WriteInFile(fileName);
-            //var file = FileManager.WriteInFile(fileName, randomText);
+            var file = FileManager.WriteInFile(fileName, randomText);
             
-            var uploadResponse = YandexApiExec.UploadFile(fileName+".txt", "C:\\Users\\korne\\Documents\\GitHub\\YandexAPI\\YandexAPI\\Tests\\bin\\Debug\\net8.0\\Resources\\temp\\", "disk:/Resources/");
+            //Здесь нужно передать просто путь к файлу который сгенерировалии, его нужно вернуть отдельно, я думаю, а не через writeFile
+            //Возможно - сделать новый метод для получения пути по названию файла, либо, все же, обойтись таким вариантом чтобы не делать лишнюю работу
+            
+            var uploadResponse = YandexApiExec.UploadFile(file, fileName);
 
         }
     }
