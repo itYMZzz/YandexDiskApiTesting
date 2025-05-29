@@ -3,6 +3,7 @@ using Framework.Constants;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 using System.Resources;
+using System.Text.Json;
 
 namespace Framework.APIs.YandexApi
 {
@@ -118,6 +119,37 @@ namespace Framework.APIs.YandexApi
             return client.Put("trash/resources/restore", queryParams);
         }
 
+        public static RestResponse DeleteFileFromDisk(string fileName, bool isPermanently = false, YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+            //Убрать параметры в отдельный метод
+            //Не забыть убрать хардкод. В константы АПИ и т.д.
+            var queryParams = new Dictionary<string, string>
+            {
+                { "permanently", isPermanently.ToString() },
+                { "path", "/" + fileName}
+            };
+
+            return client.DeleteFile("resources", queryParams);
+        }
+
+        public static string GetFileLink(YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+
+            var queryParams = new Dictionary<string, string>
+            {
+                { "path", "/file.jpg" }
+            };
+            var response = client.Get("resources/download", queryParams);
+            AqualityServices.Logger.Info("Status code = " + response.StatusCode);
+            string json = response.Content;
+
+            using JsonDocument doc = JsonDocument.Parse(json);
+            string href = doc.RootElement.GetProperty("href").GetString();
+
+            return href!;
+        }
 
         //public static RestResponse GetFileInTrashInfo(string fileName, YandexApiClient? client = null)
         //{

@@ -67,6 +67,10 @@ namespace Tests
             //Assert.True(
             //ImageComparer.AreImagesEqual(diskFolderPageObject.GetOpenedImageScreenshot(), 
             //ImageComparer.LoadImageAsBytes(filePath)));
+            var link = YandexApiExec.GetFileLink();
+            double similarity = ImageComparer.Compare(filePath,
+                link);
+            CustomAsserts.That(similarity > 90, "Изображения схожи");
             diskFolderPageObject.CloseImagePreview();
             diskFolderPageObject.MoveToTrash(newFileName);
 
@@ -75,9 +79,12 @@ namespace Tests
             //AqualityServices.Logger.Info(YandexApiExec.GetTrashContent().Content);
             //Console.WriteLine(YandexApiExec.GetTrashContent().Content);
 
-            AqualityServices.Logger.Info(YandexApiExec.RestoreFileFromTrash(newFileName).StatusCode.ToString() + "Status cod vosstanovlenia fila"); 
-            
-           // Console.WriteLine(response.StatusCode + "Статус код");
+            AqualityServices.Logger.Info(YandexApiExec.RestoreFileFromTrash(newFileName).StatusCode.ToString() + "Статус код операции восстановления");
+
+            CustomAsserts.That(diskFolderPageObject.UserFileIsExists(newFileName), "Файл существует на границе");
+            CustomAsserts.That(YandexApiExec.DeleteFileFromDisk(newFileName, true).StatusCode == HttpStatusCode.NoContent, "Файл удален");
+            AqualityServices.Browser.Refresh();
+            CustomAsserts.That(!diskFolderPageObject.UserFileIsExists(newFileName), "Файл существует на границе");
         }
     }
 }

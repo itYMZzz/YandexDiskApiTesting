@@ -21,12 +21,20 @@ namespace Framework.APIs.BaseApi
             }
         }
 
-        public RestResponse Get(string endpoint)
+        public RestResponse Get(string endpoint, Dictionary<string, string>? queryParams = null)
         {
             AqualityServices.Logger.Info($"Отправка GET запроса на {endpoint}");
 
             var request = new RestRequest(endpoint, Method.Get);
-            
+
+            if (queryParams != null)
+            {
+                foreach (var param in queryParams)
+                {
+                    request.AddQueryParameter(param.Key, param.Value);
+                }
+            }
+
             return ExecuteRequest(request);
         }
 
@@ -71,6 +79,23 @@ namespace Framework.APIs.BaseApi
             return ExecuteRequest(request);
         }
 
+        public RestResponse DeleteFile(string endpoint, Dictionary<string, string>? queryParams = null)
+        {
+            AqualityServices.Logger.Info($"Отправка Delete запроса на {endpoint}");
+
+            var request = new RestRequest(endpoint, Method.Delete);
+
+            if (queryParams != null)
+            {
+                foreach (var param in queryParams)
+                {
+                    request.AddQueryParameter(param.Key, param.Value);
+                }
+            }
+
+            return ExecuteRequest(request);
+        }
+
         private RestRequest FormRequest(
             Method method, 
             string resource,
@@ -103,10 +128,11 @@ namespace Framework.APIs.BaseApi
             return request;
         }
 
+
+
         private RestResponse ExecuteRequest(RestRequest request)
         { 
-            AqualityServices.Logger.Info($"Ссылка реквеста  - " + request.Resource);
-            AqualityServices.Logger.Info($"Параметры реквеста  - " + request.Parameters);
+            AqualityServices.Logger.Info($"Выполняем request");
 
             return Client.Execute(request);
         }

@@ -5,6 +5,8 @@ using Aquality.Selenium.Forms;
 using Framework.Browser;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
+using System.Drawing;
+using System.Net;
 
 namespace Framework.PageObjects
 {
