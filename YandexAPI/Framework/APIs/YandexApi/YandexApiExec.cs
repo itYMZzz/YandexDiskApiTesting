@@ -1,4 +1,5 @@
-﻿using Framework.Constants;
+﻿using Aquality.Selenium.Browsers;
+using Framework.Constants;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 using System.Resources;
@@ -20,7 +21,7 @@ namespace Framework.APIs.YandexApi
             var uploadUrl = JObject.Parse(uploadUrlResponse.Content!)["href"]!.ToString();
 
             //Здесь передаем путь и ссылку.....
-            var response = client.Put(uploadUrl, filePath);
+            var response = client.PutFile(uploadUrl, filePath);
            
             return response;
         }
@@ -32,6 +33,101 @@ namespace Framework.APIs.YandexApi
 
             return response;
         }
+
+        public static RestResponse GetTrashContent(YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+
+            var response = client.Get("trash/resources"); 
+
+            return response;
+        }
+
+        public static bool IsFileInTrash(string fileName, YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+
+            var response = GetTrashContent(client);
+
+            AqualityServices.Logger.Info($"Response status code: {response.StatusCode}");
+
+            if (!response.IsSuccessful)
+            {
+                throw new Exception($"Ошибка при получении содержимого корзины: {response.StatusCode}, {response.Content}");
+            }
+
+            var json = JObject.Parse(response.Content);
+            var items = json["_embedded"]?["items"];
+
+            if (items == null)
+            {
+                AqualityServices.Logger.Info("В корзине нет элементов");
+                return false;
+            }
+
+            foreach (var item in items)
+            {
+                //Console.WriteLine($"Файл в корзине - {item}");
+                var name = item["name"]?.ToString();
+                Console.WriteLine($"Файл в корзине - {name}");
+                if (string.Equals(name, fileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public static RestResponse RestoreFileFromTrash(string filePath, YandexApiClient? client = null)
+        {
+            client ??= new YandexApiClient();
+
+            AqualityServices.Logger.Info("Запускаем шаг для восстановления файла из корзины");
+            AqualityServices.Logger.Info("Получаем данные из корзины по всем файлам в ней");
+            var trash = GetTrashContent();
+            AqualityServices.Logger.Info(trash.StatusCode.ToString() + " Status code запроса");
+            AqualityServices.Logger.Info("Парсим json файл");
+            var json = JObject.Parse(trash.Content);
+
+            AqualityServices.Logger.Info("Ищем файл с нужным именем среди всех остальных файлов");
+            var item = json["_embedded"]?["items"]
+                       ?.FirstOrDefault(x => x["name"]?.ToString() == "file.jpg");
+
+            AqualityServices.Logger.Info("Если получили пустое поле то говорим что файла в корзине нет");
+            if (item == null)
+            {
+                Console.WriteLine("Файл ещё не появился в корзине или удалён навсегда");
+            }
+
+            AqualityServices.Logger.Info("Получаем путь файла");
+            AqualityServices.Logger.Info("Вот что спарсили на предыдущем шаге" + item);
+            string originalPath = item["path"]!.ToString().Trim();
+            AqualityServices.Logger.Info(originalPath);
+            //AqualityServices.Logger.Info("Кодируем путь файла");
+            //var cleanedPath = originalPath.Replace("trash:", "");
+            //var encodedPath = Uri.EscapeDataString(cleanedPath.StartsWith("/") ? cleanedPath : "/" + cleanedPath);
+            //AqualityServices.Logger.Info(encodedPath);
+
+            AqualityServices.Logger.Info("Добавляем параметры для запроса файла");
+            var queryParams = new Dictionary<string, string>
+            {
+                { "path", originalPath }
+            };
+            AqualityServices.Logger.Info("Отправляем запрос на исполнение");
+            return client.Put("trash/resources/restore", queryParams);
+        }
+
+
+        //public static RestResponse GetFileInTrashInfo(string fileName, YandexApiClient? client = null)
+        //{
+        //    //Убрать респонсы в ретерн, пути убрать в константы в отдельный класс для яндекс констант. Подумать что сделать с ?path=/
+        //    client ??= new YandexApiClient();
+
+        //    var response = client.Get($"trash/resources?path={fileName}");
+
+        //    return response;
+        //}
 
     }
 }

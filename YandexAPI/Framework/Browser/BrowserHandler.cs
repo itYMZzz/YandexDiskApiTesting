@@ -1,5 +1,7 @@
 ﻿using Aquality.Selenium.Browsers;
+using Aquality.Selenium.Core.Elements.Interfaces;
 using OpenQA.Selenium;
+using OpenQA.Selenium.Interactions;
 
 namespace Framework.Browser
 {
@@ -28,6 +30,18 @@ namespace Framework.Browser
         public static void SetWindowMaximize()
         {
             AqualityServices.Browser.Maximize();
+        }
+
+        public static void DragAndDropElement(IElement source, IElement target)
+        {
+            var actions = new Actions(AqualityServices.Browser.Driver);
+
+            actions
+                .ClickAndHold(source.GetElement())
+                .MoveToElement(target.GetElement())
+                .Release()
+                .Build()
+                .Perform();
         }
     }
 }

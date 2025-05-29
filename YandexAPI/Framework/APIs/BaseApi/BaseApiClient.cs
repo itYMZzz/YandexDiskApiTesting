@@ -43,11 +43,26 @@ namespace Framework.APIs.BaseApi
             return ExecuteRequest(request);
         }
 
-        public RestResponse Put(string endpoint, string filePath)
+        public RestResponse Put(string endpoint, Dictionary<string, string>? queryParams = null)
         {
-            //Значит здесь, мы не передаем имя файла, а указываем тип что это будеет file (в классе реализаторе яндекс апи
-            //И допом получаем ендпоинт куда слать (ссылку получаем через гет, и путь файла на компе
-            AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint} file: {filePath}");
+            AqualityServices.Logger.Info($"Отправка PUT запроса на {endpoint}");
+
+            var request = new RestRequest(endpoint, Method.Put);
+
+            if (queryParams != null)
+            {
+                foreach (var param in queryParams)
+                {
+                    request.AddQueryParameter(param.Key, param.Value);
+                }
+            }
+
+            return ExecuteRequest(request);
+        }
+
+        public RestResponse PutFile(string endpoint, string filePath)
+        {
+            AqualityServices.Logger.Info($"PUT файл на {endpoint}, file: {filePath}");
 
             var request = new RestRequest(endpoint, Method.Put);
             request.AddQueryParameter("overwrite", "true");
@@ -89,24 +104,9 @@ namespace Framework.APIs.BaseApi
         }
 
         private RestResponse ExecuteRequest(RestRequest request)
-            //string endpoint, 
-            //Method method,
-            //string? filePath = null,
-            //string? fileTypeParam = "file",
-            //string? requestBody = null)
-        {   //Здесь добавляем FormRequest метод и получаем его именно через форм реквест, как и отправляем
-            //var request = new RestRequest(endpoint, method);
-            
-            //if (requestBody != null)
-            //{
-            //    request.AddJsonBody(requestBody);
-            //}
-            //if (filePath != null)
-            //{  
-            //    request.AddFile(fileTypeParam, filePath);
-            //}
-
-            AqualityServices.Logger.Info($"Возвращение ответа на запрос");
+        { 
+            AqualityServices.Logger.Info($"Ссылка реквеста  - " + request.Resource);
+            AqualityServices.Logger.Info($"Параметры реквеста  - " + request.Parameters);
 
             return Client.Execute(request);
         }

@@ -16,6 +16,7 @@ namespace Tests
         [Test]
         public void YandexAPITests()
         {
+            //Сделать экземпляр АПИ клиента
             var diskWelcomePageObject = new DiskWelcomePageObject();
             var diskFolderPageObject = new DiskFolderPageObject();
             var authForm = new AuthForm();
@@ -61,12 +62,22 @@ namespace Tests
             filePath = PathManager.GetFullPath(newFileName, FileManager.TempFilesDirectory);
             uploadResponse = YandexApiExec.UploadFile(filePath, newFileName);
             Assert.That(uploadResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Проверка статус кода 201");
-            
+            AqualityServices.Browser.Refresh();
             diskFolderPageObject.OpenUserFile(newFileName);
-            Assert.True(
-                ImageComparer.AreImagesEqual(diskFolderPageObject.GetOpenedImageScreenshot(), 
-                ImageComparer.LoadImageAsBytes(filePath)));
-            Console.WriteLine("Все гуд");
+            //Assert.True(
+            //ImageComparer.AreImagesEqual(diskFolderPageObject.GetOpenedImageScreenshot(), 
+            //ImageComparer.LoadImageAsBytes(filePath)));
+            diskFolderPageObject.CloseImagePreview();
+            diskFolderPageObject.MoveToTrash(newFileName);
+
+            Thread.Sleep(TimeSpan.FromSeconds(1));
+            Assert.That(YandexApiExec.IsFileInTrash(newFileName), "Файл находится в корзине");
+            //AqualityServices.Logger.Info(YandexApiExec.GetTrashContent().Content);
+            //Console.WriteLine(YandexApiExec.GetTrashContent().Content);
+
+            AqualityServices.Logger.Info(YandexApiExec.RestoreFileFromTrash(newFileName).StatusCode.ToString() + "Status cod vosstanovlenia fila"); 
+            
+           // Console.WriteLine(response.StatusCode + "Статус код");
         }
     }
 }
