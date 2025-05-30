@@ -43,5 +43,10 @@ namespace Framework.Browser
                 .Build()
                 .Perform();
         }
+
+        public static void RefreshPage()
+        {
+            AqualityServices.Browser.Refresh();
+        }
     }
 }

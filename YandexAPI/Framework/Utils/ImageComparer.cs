@@ -6,6 +6,7 @@ using System.Net;
 
 public static class ImageComparer
 {
+    private const int ImageSimilarityThreshold = 90;
     public static Bitmap LoadImageFromUrl(string url)
     {
         using var webClient = new WebClient();
@@ -28,6 +29,7 @@ public static class ImageComparer
 
         return (resized1, resized2);
     }
+
     public static double CompareImages(Bitmap img1, Bitmap img2)
     {
         (img1, img2) = ResizeToMatch(img1, img2);
@@ -66,6 +68,11 @@ public static class ImageComparer
         using var localImage = LoadImageFromFile(localPath);
         using var urlImage = LoadImageFromUrl(imageUrl);
         return CompareImages(localImage, urlImage);
+    }
+
+    public static bool IsImagesAreEqual(string localPath, string imageUrl)
+    {
+        return Compare(localPath, imageUrl) > ImageSimilarityThreshold;
     }
 
 

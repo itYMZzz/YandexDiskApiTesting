@@ -32,7 +32,7 @@ namespace Framework.PageObjects
 
         public bool UserFileIsExists(string? fileName)
         {
-            return GetUserFile(fileName).State.WaitForDisplayed();
+            return GetUserFile(fileName).State.WaitForDisplayed(TimeSpan.FromSeconds(10));
         }
 
         public string GetUserFileName(string? fileName)

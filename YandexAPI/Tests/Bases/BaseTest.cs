@@ -1,19 +1,24 @@
-﻿using Framework.Browser;
+﻿using Framework.APIs.YandexApi;
+using Framework.Browser;
 
 namespace Tests.Bases
 {
     public class BaseTest
     {
+        protected YandexApiClient ApiClient;
+        
         [SetUp]
         public void Setup()
         {
             BrowserHandler.GoToUrl(SettingsManager.BaseUrl);
+            ApiClient = new ();
         }
 
         [TearDown]
         public void Teardown()
         {
-            //BrowserHandler.Quit();
+            ApiClient.Dispose();
+            BrowserHandler.Quit();
         }
     }
 }

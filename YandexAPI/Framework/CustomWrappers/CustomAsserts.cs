@@ -8,10 +8,11 @@ namespace Framework.Assertions
         public static void That(bool actual, string? message)
         {
             AqualityServices.Logger.Info($"Проверяем что: {message}");
+            
             try
             {
                 Assert.That(actual, message);
-                AqualityServices.Logger.Info($"Проверка прошла успешно: {message} {actual}");
+                AqualityServices.Logger.Info($"Проверка прошла успешно: {message} =  {actual}");
             }
             catch (AssertionException ex)
             {

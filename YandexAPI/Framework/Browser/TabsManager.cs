@@ -1,19 +1,32 @@
 ﻿using Aquality.Selenium.Browsers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Framework.Browser
 {
     public class TabsManager
     {
-        public static void OpenLinkInNewTab(string? url)
+        public static void SwitchToLastTab()
         {
-            AqualityServices.Logger.Info($"Открываем ссылку {url} в новой вкладке");
+            AqualityServices.Browser.Tabs().SwitchToLast();
+        }
 
-            AqualityServices.Browser.Tabs().OpenInNew(url);
+        public static void SwitchToPreviousTab()
+        {
+            var tabs = AqualityServices.Browser.Driver.WindowHandles;
+            var currentIndex = tabs.IndexOf(AqualityServices.Browser.Driver.CurrentWindowHandle);
+
+            if (currentIndex > 0)
+            {
+                AqualityServices.Browser.Driver.SwitchTo().Window(tabs[currentIndex - 1]);
+            }
+            else
+            {
+                throw new InvalidOperationException("Предыдущей вкладки не существует.");
+            }
+        }
+
+        public static void CloseTab()
+        {
+            AqualityServices.Browser.Tabs().Close();
         }
     }
 }

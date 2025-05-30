@@ -1,5 +1,4 @@
-﻿using AngleSharp.Text;
-using Aquality.Selenium.Browsers;
+﻿using Aquality.Selenium.Browsers;
 using Framework.Constants;
 
 namespace Framework.Utils
@@ -7,21 +6,7 @@ namespace Framework.Utils
     public static class FileManager
     {
         public static readonly string[] TempFilesDirectory = { "Resources", "temp" };
-        //public static void CreateNewFile(
-        //    string fileName = "fileName",
-        //    string fileExtension = FilesExtensions.TextfileExtension, 
-        //    string[]? fileDirectory = null)
-        //{
-        //    fileName += fileExtension.Trim();
-
-        //    fileDirectory = fileDirectory ?? TempFilesDirectory;
-
-        //    var finalPath = PathManager.GetFullPath(fileName, fileDirectory);
-
-            
-        //    File.Create(finalPath).Close();
-        //}
-
+        
         public static void WriteInFile(
             string fileName,
             string? text = null,
@@ -63,5 +48,13 @@ namespace Framework.Utils
         {
             return string.Concat(name.Trim(), fileExtension.Trim());
         }
+
+        //public static (string fileName, string filePath, object content) CreateRandomTempTextFile(string fileName)
+        //{
+        //    var filePath = PathManager.GetFullPath(fileName, TempFilesDirectory);
+        //    var randomText = RandomTextGenerator.RandomString();
+
+        //    return (fileName, filePath, randomText);
+        //}
     }
 }
