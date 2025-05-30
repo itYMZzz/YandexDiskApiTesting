@@ -1,6 +1,5 @@
 ﻿using Aquality.Selenium.Browsers;
 using Aquality.Selenium.Core.Elements.Interfaces;
-using OpenQA.Selenium;
 using OpenQA.Selenium.Interactions;
 
 namespace Framework.Browser
@@ -21,12 +20,7 @@ namespace Framework.Browser
         {
             AqualityServices.Browser.Quit();
         }
-
-        public static WebDriver Driver()
-        {
-            return AqualityServices.Browser.Driver;
-        }
-
+       
         public static void SetWindowMaximize()
         {
             AqualityServices.Browser.Maximize();

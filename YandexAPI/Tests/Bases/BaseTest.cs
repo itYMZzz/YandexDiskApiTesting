@@ -17,8 +17,8 @@ namespace Tests.Bases
         [TearDown]
         public void Teardown()
         {
-            ApiClient.Dispose();
-            BrowserHandler.Quit();
+            //ApiClient.Dispose();
+            //BrowserHandler.Quit();
         }
     }
 }

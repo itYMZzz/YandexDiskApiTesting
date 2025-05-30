@@ -26,7 +26,7 @@ namespace Tests
 
             CustomLogger.Info("Авторизируемся на сайте");
                 
-            authForm.CompleteAuthByUsername(TestDataReader.LoadTestData().UserCredentials.Login,
+            authForm.CompleteAuth(TestDataReader.LoadTestData().UserCredentials.Login,
                 TestDataReader.LoadTestData().UserCredentials.Password);
 
             CustomAsserts.That(diskFolderPageObject.State.WaitForDisplayed(), "Страница Яндекс диск отображена");
