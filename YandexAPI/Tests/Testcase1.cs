@@ -76,7 +76,7 @@ namespace Tests
             BrowserHandler.RefreshPage();
             diskFolderPageObject.OpenUserFile(fileName);
             
-            CustomAsserts.That(ImageComparer.IsImagesAreEqual(filePath, YandexApiExec.GetFileLink(ApiClient)), "Изображения схожи");
+            CustomAsserts.That(ImageComparer.IsImagesAreEqual(filePath, YandexApiExec.GetFileLink(fileName, ApiClient)), "Изображения схожи");
             diskFolderPageObject.CloseImagePreview();
             diskFolderPageObject.MoveToTrash(fileName);
 

@@ -1,8 +1,10 @@
 using Framework.APIs.YandexApi;
 using Framework.Constants;
+using Framework.Interfaces;
 using Framework.PageObjects;
 using Framework.PageObjects.Forms;
 using Framework.Utils;
+using OpenCvSharp;
 using Tests.Bases;
 
 namespace Tests
