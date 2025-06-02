@@ -1,4 +1,4 @@
-﻿namespace Framework.APIs.YandexApi
+﻿namespace Framework.Constants
 {
     public class YandexApiConstants
     {
@@ -18,5 +18,10 @@
         public const string TrashResourcesEndpoint = "trash/resources";
         public const string RestoreTrashFileEndpoint = "trash/resources/restore";
         public const string DonwloadEndpoint = "resources/download";
+    }
+
+    public class YandexApiHeadersConstants
+    {
+        public const string AuthHeader = "Authorization";
     }
 }

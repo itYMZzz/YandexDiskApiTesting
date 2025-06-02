@@ -1,4 +1,6 @@
-﻿using Aquality.Selenium.Browsers;namespace Framework.CustomWrappers
+﻿using Aquality.Selenium.Browsers;
+
+namespace Framework.CustomWrappers
 {
     public static class CustomLogger
     {

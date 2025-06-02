@@ -17,7 +17,7 @@ namespace Framework.Assertions
             }
             catch (AssertionException ex)
             {
-                CustomLogger.Info($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
+                CustomLogger.Error($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
                 throw new AssertionException($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
             }
         }

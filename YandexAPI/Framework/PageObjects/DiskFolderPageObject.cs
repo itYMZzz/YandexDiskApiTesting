@@ -16,7 +16,6 @@ namespace Framework.PageObjects
             "Close image preview");
 
         private const string UserFileByNameXPath = "//*[@aria-label = '{0}']/../..";
-        private const string UserFileContentXPath = "//*[contains(@class, 'page_text')]";
         
         public DiskFolderPageObject() : base(
             By.XPath("//*[contains(@class, 'upload-button__attach-wrapper')]"),
@@ -37,11 +36,6 @@ namespace Framework.PageObjects
             var finalXPath = string.Format(UserFileByNameXPath, fileName);
 
             ElementFactory.GetLabel(By.XPath(finalXPath), $"User file : {fileName}").MouseActions.DoubleClick();
-        }
-
-        public string GetFileContent()
-        {
-            return ElementFactory.GetLabel(By.XPath(UserFileContentXPath), "File content").Text.Trim();
         }
 
         public void CloseImagePreview()

@@ -19,6 +19,7 @@ namespace Tests
             var diskWelcomePageObject = new DiskWelcomePageObject();
             var diskFolderPageObject = new DiskFolderPageObject();
             var authForm = new AuthForm();
+            var fileForm = new UserFileForm();
 
             CustomAsserts.That(diskWelcomePageObject.State.WaitForDisplayed(), "Главная страница отображена");
             
@@ -44,7 +45,7 @@ namespace Tests
             
             var uploadResponse = YandexApiExec.UploadFile(filePath, fileName, ApiClient);
 
-            CustomAsserts.That(uploadResponse.StatusCode.Equals(HttpStatusCode.Created), "Статус код соответствует ТК");
+            CustomAsserts.That(uploadResponse.StatusCode.Equals(HttpStatusCode.Created), "Статус код соответствует Created");
             Assert.Multiple(() =>
             {
                 CustomAsserts.That(diskFolderPageObject.UserFileIsExists(fileName), "Добавленый файл отображен на странице");
@@ -55,13 +56,14 @@ namespace Tests
             diskFolderPageObject.OpenUserFile(fileName);
             TabsManager.SwitchToLastTab();
 
-            CustomAsserts.That(diskFolderPageObject.GetFileContent().Equals(randomText), "Контент файла соответствует отправленому");
+            CustomAsserts.That(fileForm.GetFileContentText().Equals(randomText), "Контент файла соответствует отправленому");
 
             TabsManager.CloseTab();
             TabsManager.SwitchToLastTab();
             
             CustomLogger.Info("Меняем расширения файла на ЯДиске с помощью Api запроса");
-            CustomAsserts.That(YandexApiExec.ChangeFileExtension(fileName, FilesExtensions.JpgImageExtension, ApiClient).StatusCode.Equals(HttpStatusCode.Created), "Статус код соответствует ТК");
+            var response = YandexApiExec.ChangeFileExtension(fileName, FilesExtensions.JpgImageExtension, ApiClient);
+            CustomAsserts.That(response.StatusCode.Equals(HttpStatusCode.Created), "Статус код соответствует Created");
 
             CustomLogger.Info("Формируем название файла с новым расширением");
             fileName = Path.ChangeExtension(fileName, FilesExtensions.JpgImageExtension);
@@ -71,7 +73,7 @@ namespace Tests
 
             CustomLogger.Info("Загружаем файл с таким же названием и расширением как на диске с помощью Api запроса");
             uploadResponse = YandexApiExec.UploadFile(filePath, fileName, ApiClient);
-            Assert.That(uploadResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Статус код соответствует ТК");
+            Assert.That(uploadResponse.StatusCode, Is.EqualTo(HttpStatusCode.Created), "Статус код соответствует Created");
 
             BrowserHandler.RefreshPage();
             diskFolderPageObject.OpenUserFile(fileName);
@@ -81,12 +83,14 @@ namespace Tests
             diskFolderPageObject.MoveToTrash(fileName);
 
             Thread.Sleep(TimeSpan.FromSeconds(SettingsManager.TimeoutApiRequest));
-
             CustomAsserts.That(YandexApiExec.IsFileInTrash(fileName), "Файл находится в корзине");
             
             YandexApiExec.RestoreFileFromTrash(fileName);
             CustomAsserts.That(diskFolderPageObject.UserFileIsExists(fileName), "Файл отображен на странице");
-            CustomAsserts.That(YandexApiExec.DeleteFileFromDisk(fileName, isPermanently: true, ApiClient).StatusCode == HttpStatusCode.NoContent, "Файл удален");
+
+            CustomLogger.Info("Безвозвратно удаляем файл с ЯДиска с помощью API запроса");
+            response = YandexApiExec.DeleteFileFromDisk(fileName, isPermanently: true, ApiClient);
+            CustomAsserts.That(response.StatusCode == HttpStatusCode.NoContent, "Статус код соответствует NoContent");
 
             BrowserHandler.RefreshPage();
             CustomAsserts.That(!diskFolderPageObject.UserFileIsExists(fileName), "Файл не отображен на странице");

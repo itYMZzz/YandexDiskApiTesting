@@ -1,5 +1,4 @@
-﻿using Aquality.Selenium.Browsers;
-using Framework.CustomWrappers;
+﻿using Framework.CustomWrappers;
 using Framework.Models;
 using System.Text.Json;
 

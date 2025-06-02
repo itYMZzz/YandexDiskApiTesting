@@ -32,9 +32,7 @@ namespace Framework.PageObjects.Forms
 
         public AuthForm() : base(
             By.XPath("//*[contains(@class , 'passp-auth-content')]"),
-            "Yandex auth form")
-        {
-        }
+            "Yandex auth form") { }
 
         public void CompleteAuth(string? username, string? password)
         {
@@ -46,6 +44,24 @@ namespace Framework.PageObjects.Forms
             {
                 CompleteAuthByPassword(username, password);
             }
+        }
+
+        public void FillLoginField(string? userCredentials)
+        {
+            InputLoginField.State.WaitForDisplayed();
+            InputLoginField.SendKeys(userCredentials);
+        }
+
+        public void FillPasswordField(string? userCredentials)
+        {
+            InputPasswordField.State.WaitForDisplayed();
+            InputPasswordField.SendKeys(userCredentials);
+        }
+
+        public void ClickSignInButton()
+        {
+            SignInButton.State.WaitForDisplayed();
+            SignInButton.Click();
         }
 
         private void CompleteAuthByPassword(string? username, string? password)
@@ -71,24 +87,6 @@ namespace Framework.PageObjects.Forms
             GoToYaDiskButton.Click();
             TabsManager.CloseTab();
             TabsManager.SwitchToLastTab();
-        }
-
-        public void FillLoginField(string? userCredentials)
-        {
-            InputLoginField.State.WaitForDisplayed();
-            InputLoginField.SendKeys(userCredentials);
-        }
-
-        public void FillPasswordField(string? userCredentials)
-        {
-            InputPasswordField.State.WaitForDisplayed();
-            InputPasswordField.SendKeys(userCredentials);
-        }
-
-        public void ClickSignInButton()
-        {
-            SignInButton.State.WaitForDisplayed();
-            SignInButton.Click();
         }
     }
 }

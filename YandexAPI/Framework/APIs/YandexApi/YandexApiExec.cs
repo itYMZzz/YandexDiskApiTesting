@@ -1,4 +1,5 @@
-﻿using Framework.Models;
+﻿using Framework.Constants;
+using Framework.Models;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
@@ -88,11 +89,11 @@ namespace Framework.APIs.YandexApi
 
             var trash = GetTrashContent();
 
-            var contentModel = JsonConvert.DeserializeObject<TrashContent>(trash.Content);
+            var contentModel = JsonConvert.DeserializeObject<TrashContent>(trash.Content!);
 
             var item = contentModel.Embedded.Items?.FirstOrDefault(file => file.Name?.ToString() == fileName);
 
-            string originalPath = item.Path!.ToString().Trim();
+            var originalPath = item.Path!.ToString().Trim();
 
             var queryParams = new Dictionary<string, string>
             {
@@ -125,12 +126,11 @@ namespace Framework.APIs.YandexApi
             };
             var response = client.Get(YandexApiEndpoints.DonwloadEndpoint, queryParams);
 
-            string json = response.Content;
+            var json = response.Content;
 
-            using JsonDocument doc = JsonDocument.Parse(json);
-            string href = doc.RootElement.GetProperty(YandexApiConstants.HrefLinkParam).GetString();
+            using JsonDocument doc = JsonDocument.Parse(json!);
 
-            return href!;
+            return doc.RootElement.GetProperty(YandexApiConstants.HrefLinkParam).GetString()!;
         }
     }
 }

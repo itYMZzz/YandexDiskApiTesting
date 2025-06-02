@@ -20,7 +20,7 @@ namespace Framework.Models
         public DateTime? Modified { get; set; }
 
         [JsonProperty("_embedded")]
-        public Embedded Embedded { get; set; }
+        public Embedded? Embedded { get; set; }
 
         [JsonProperty("resource_id")]
         public string? ResourceId { get; set; }
