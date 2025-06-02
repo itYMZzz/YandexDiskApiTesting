@@ -1,4 +1,5 @@
 ﻿using Aquality.Selenium.Browsers;
+using Framework.CustomWrappers;
 using Framework.Models;
 using System.Text.Json;
 
@@ -22,7 +23,7 @@ namespace Framework.Utils
             {
                 if (string.IsNullOrEmpty(TestDataPath))
                 {
-                    AqualityServices.Logger.Error($"Path test data {TestDataPath} not found");
+                    CustomLogger.Error($"Path test data {TestDataPath} not found");
                     throw new Exception($"Path test data {TestDataPath} not found");
                 }
 
@@ -54,7 +55,7 @@ namespace Framework.Utils
             }
             catch (Exception ex)
             {
-                AqualityServices.Logger.Error($"Error : {ex.Message}");
+                CustomLogger.Error($"Error : {ex.Message}");
                 throw new Exception($"Error : {ex.Message}");
             }
         }

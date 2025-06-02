@@ -1,6 +1,5 @@
 ﻿using Aquality.Selenium.Browsers;
 using Framework.APIs.YandexApi;
-using Framework.Constants;
 using Framework.Interfaces;
 using RestSharp;
 
@@ -62,7 +61,7 @@ namespace Framework.APIs.BaseApi
             return ExecuteRequest(request);
         }
 
-        public RestResponse DeleteFile(string endpoint, Dictionary<string, string>? queryParams = null)
+        public RestResponse Delete(string endpoint, Dictionary<string, string>? queryParams = null)
         {
             AqualityServices.Logger.Info($"Отправка Delete запроса на {endpoint}");
 

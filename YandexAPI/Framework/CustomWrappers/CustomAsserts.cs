@@ -1,4 +1,5 @@
 ﻿using Aquality.Selenium.Browsers;
+using Framework.CustomWrappers;
 using NUnit.Framework;
 
 namespace Framework.Assertions
@@ -12,11 +13,11 @@ namespace Framework.Assertions
             try
             {
                 Assert.That(actual, message);
-                AqualityServices.Logger.Info($"Проверка прошла успешно: {message} =  {actual}");
+                CustomLogger.Info($"Проверка прошла успешно: {message} =  {actual}");
             }
             catch (AssertionException ex)
             {
-                AqualityServices.Logger.Info($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
+                CustomLogger.Info($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
                 throw new AssertionException($"Проверка провалилась: {message}. Ошибка: {ex.Message}");
             }
         }

@@ -82,11 +82,11 @@ namespace Tests
 
             Thread.Sleep(TimeSpan.FromSeconds(SettingsManager.TimeoutApiRequest));
 
-            Assert.That(YandexApiExec.IsFileInTrash(fileName), "Файл находится в корзине");
+            CustomAsserts.That(YandexApiExec.IsFileInTrash(fileName), "Файл находится в корзине");
             
             YandexApiExec.RestoreFileFromTrash(fileName);
             CustomAsserts.That(diskFolderPageObject.UserFileIsExists(fileName), "Файл отображен на странице");
-            CustomAsserts.That(YandexApiExec.DeleteFileFromDisk(fileName, true, ApiClient).StatusCode == HttpStatusCode.NoContent, "Файл удален");
+            CustomAsserts.That(YandexApiExec.DeleteFileFromDisk(fileName, isPermanently: true, ApiClient).StatusCode == HttpStatusCode.NoContent, "Файл удален");
 
             BrowserHandler.RefreshPage();
             CustomAsserts.That(!diskFolderPageObject.UserFileIsExists(fileName), "Файл не отображен на странице");

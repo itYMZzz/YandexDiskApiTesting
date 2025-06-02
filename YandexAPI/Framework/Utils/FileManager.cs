@@ -1,5 +1,4 @@
 ﻿using Aquality.Selenium.Browsers;
-using Framework.Constants;
 
 namespace Framework.Utils
 {
@@ -29,32 +28,10 @@ namespace Framework.Utils
             streamWriter.Close();
         }
 
-        public static void ClearDirectory(string[]? fileDirectory = null)
-        {
-            if (fileDirectory == null)
-            {
-                fileDirectory = TempFilesDirectory;
-            }
-            var finalPath = PathManager.GetFullPath(folders: fileDirectory);
-            var files = Directory.GetFiles(finalPath);
-            foreach (var file in files)
-            {
-                AqualityServices.Logger.Info($"Удаляем файл: {file}");
-                File.Delete(file);
-            }
-        }
-
         public static string GenerateFullFileName(string name, string fileExtension)
         {
             return string.Concat(name.Trim(), fileExtension.Trim());
         }
 
-        //public static (string fileName, string filePath, object content) CreateRandomTempTextFile(string fileName)
-        //{
-        //    var filePath = PathManager.GetFullPath(fileName, TempFilesDirectory);
-        //    var randomText = RandomTextGenerator.RandomString();
-
-        //    return (fileName, filePath, randomText);
-        //}
     }
 }

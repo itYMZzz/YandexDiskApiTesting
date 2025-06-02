@@ -1,12 +1,10 @@
-﻿
-using Aquality.Selenium.Browsers;
-using System;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Net;
 
 public static class ImageComparer
 {
     private const int ImageSimilarityThreshold = 90;
+
     public static Bitmap LoadImageFromUrl(string url)
     {
         using var webClient = new WebClient();
@@ -74,7 +72,4 @@ public static class ImageComparer
     {
         return Compare(localPath, imageUrl) > ImageSimilarityThreshold;
     }
-
-
 }
-

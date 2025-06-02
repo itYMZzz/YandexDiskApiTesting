@@ -1,4 +1,5 @@
-﻿using Aquality.Selenium.Browsers;
+﻿using Framework.Models;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RestSharp;
 using System.Text.Json;
@@ -66,22 +67,13 @@ namespace Framework.APIs.YandexApi
                 throw new Exception($"Ошибка при получении содержимого корзины: {response.StatusCode}, {response.Content}");
             }
 
-            var json = JObject.Parse(response.Content);
+            var contentModel = JsonConvert.DeserializeObject<TrashContent>(response.Content);
 
-            Console.WriteLine(json);
+            var Embedded = contentModel.Embedded;
 
-            var items = json["_embedded"]?["items"];
-
-            if (items == null)
+            foreach (var item in Embedded.Items)
             {
-                AqualityServices.Logger.Info("В корзине нет элементов");
-                return false;
-            }
-
-            foreach (var item in items)
-            {
-                var name = item["name"]?.ToString();
-                if (string.Equals(name, fileName, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(item.Name, fileName, StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
@@ -90,20 +82,17 @@ namespace Framework.APIs.YandexApi
             return false;
         }
 
-        public static RestResponse RestoreFileFromTrash(string filePath, YandexApiClient? client = null)
+        public static RestResponse RestoreFileFromTrash(string fileName, YandexApiClient? client = null)
         {
             client ??= new YandexApiClient();
 
             var trash = GetTrashContent();
-            var json = JObject.Parse(trash.Content);
 
-            var item = json["_embedded"]?["items"]
-                       ?.FirstOrDefault(x => x["name"]?.ToString() == "file.jpg");
+            var contentModel = JsonConvert.DeserializeObject<TrashContent>(trash.Content);
 
-            AqualityServices.Logger.Info("Получаем путь файла");
-         
-            string originalPath = item["path"]!.ToString().Trim();
-            AqualityServices.Logger.Info(originalPath);
+            var item = contentModel.Embedded.Items?.FirstOrDefault(file => file.Name?.ToString() == fileName);
+
+            string originalPath = item.Path!.ToString().Trim();
 
             var queryParams = new Dictionary<string, string>
             {
@@ -123,7 +112,7 @@ namespace Framework.APIs.YandexApi
                 { YandexApiConstants.PathParam,  fileName}
             };
 
-            return client.DeleteFile(YandexApiEndpoints.ResourcesEndpoint, queryParams);
+            return client.Delete(YandexApiEndpoints.ResourcesEndpoint, queryParams);
         }
 
         public static string GetFileLink(string fileName, YandexApiClient? client = null)
