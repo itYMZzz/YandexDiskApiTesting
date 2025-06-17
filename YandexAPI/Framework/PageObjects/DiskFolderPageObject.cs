@@ -1,6 +1,7 @@
 ﻿using Aquality.Selenium.Elements.Interfaces;
 using Aquality.Selenium.Forms;
 using Framework.Browser;
+using Framework.Extensions;
 using OpenQA.Selenium;
 
 namespace Framework.PageObjects
@@ -45,7 +46,8 @@ namespace Framework.PageObjects
 
         public void MoveToTrash(string? fileName)
         {
-            BrowserHandler.DragAndDropElement(GetUserFile(fileName), TrashcanElement);
+            GetUserFile(fileName).DragAndDrop(TrashcanElement);
+            //BrowserHandler.DragAndDropElement(GetUserFile(fileName), TrashcanElement);
         }
 
         private ILabel GetUserFile(string? fileName)
